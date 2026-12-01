@@ -1,3 +1,4 @@
+
 package ui;
 
 import modelo.Aluno;
@@ -16,7 +17,9 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
 
         AlunoService alunoService = new AlunoService();
@@ -41,29 +44,31 @@ public class Main {
         instrutorService.cadastrarInstrutor(
                 new Instrutor("Roberto", "333", 40, "99999-3333", "Cardio"));
 
+        instrutorService.cadastrarInstrutor(
+                new Instrutor("Fernanda", "444", 32, "99999-4444", "Qualidade de vida"));
+
         int opcao;
 
         do {
-            System.out.println("\n===== GYMMANAGER =====");
+
+            System.out.println("\n===== PULSEFIT =====");
             System.out.println("1 - Cadastrar aluno");
             System.out.println("2 - Listar alunos");
             System.out.println("3 - Consultar aluno");
-            System.out.println("4 - Atualizar telefone");
-            System.out.println("5 - Desativar aluno");
-            System.out.println("6 - Listar instrutores");
-            System.out.println("7 - Associar instrutor");
-            System.out.println("8 - Listar alunos por instrutor");
-            System.out.println("9 - Gerar treino");
-            System.out.println("10 - Exibir dados do aluno");
-            System.out.println("11 - Cadastrar plano");
-            System.out.println("12 - Listar planos");
-            System.out.println("13 - Realizar matricula");
-            System.out.println("14 - Listar matriculas");
-            System.out.println("15 - Cancelar matricula");
-            System.out.println("16 - Relatorio por situacao");
-            System.out.println("17 - Registrar pagamento");
-            System.out.println("18 - Listar pagamentos");
-            System.out.println("19 - Confirmar pagamento");
+            System.out.println("4 - Atualizar cadastro");
+            System.out.println("5 - Listar instrutores");
+            System.out.println("6 - Listar alunos por instrutor");
+            System.out.println("7 - Gerar treino");
+            System.out.println("8 - Exibir dados do aluno");
+            System.out.println("9 - Cadastrar plano");
+            System.out.println("10 - Listar planos");
+            System.out.println("11 - Realizar matricula");
+            System.out.println("12 - Listar matriculas");
+            System.out.println("13 - Cancelar matricula");
+            System.out.println("14 - Relatorio por situacao");
+            System.out.println("15 - Registrar pagamento");
+            System.out.println("16 - Listar pagamentos");
+            System.out.println("17 - Confirmar pagamento");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opcao: ");
 
@@ -71,6 +76,7 @@ public class Main {
             sc.nextLine();
 
             switch (opcao) {
+
                 case 1:
                     System.out.print("Nome: ");
                     String nome = sc.nextLine();
@@ -85,8 +91,67 @@ public class Main {
                     System.out.print("Telefone: ");
                     String telefone = sc.nextLine();
 
-                    Aluno aluno = new Aluno(nome, cpf, idade, telefone);
-                    alunoService.cadastrarAluno(aluno);
+                    System.out.println("\nQual o Objetivo do Aluno? :");
+                    System.out.println("1 - Hipertrofia");
+                    System.out.println("2 - Emagrecimento");
+                    System.out.println("3 - Condicionamento fisico");
+                    System.out.println("4 - Saude e qualidade de vida");
+                    System.out.print("Opcao: ");
+
+                    int opcaoObjetivo = sc.nextInt();
+                    sc.nextLine();
+
+                    String objetivoAluno = null;
+                    String especialidade = null;
+
+                    switch (opcaoObjetivo) {
+                        case 1:
+                            objetivoAluno = "Hipertrofia";
+                            especialidade = "Musculacao";
+                            break;
+
+                        case 2:
+                            objetivoAluno = "Emagrecimento";
+                            especialidade = "Funcional";
+                            break;
+
+                        case 3:
+                            objetivoAluno = "Condicionamento fisico";
+                            especialidade = "Cardio";
+                            break;
+
+                        case 4:
+                            objetivoAluno = "Saude e qualidade de vida";
+                            especialidade = "Qualidade de vida";
+                            break;
+
+                        default:
+                            System.out.println("Objetivo invalido.");
+                            break;
+                    }
+
+                    if (objetivoAluno != null) {
+
+                        Aluno aluno = new Aluno(nome, cpf, idade, telefone);
+                        aluno.setObjetivo(objetivoAluno);
+
+                        alunoService.cadastrarAluno(aluno);
+
+                        Aluno alunoCadastrado = alunoService.buscarAluno(cpf);
+
+                        if (alunoCadastrado != null) {
+
+                            Instrutor instrutorEncontrado =
+                                    instrutorService.buscarPorEspecialidade(especialidade);
+
+                            if (instrutorEncontrado != null) {
+                                alunoService.associarInstrutor(cpf, instrutorEncontrado);
+                                System.out.println("Instrutor associado automaticamente!");
+                                System.out.println("Instrutor: " + instrutorEncontrado.getNome());
+                            }
+                        }
+                    }
+
                     break;
 
                 case 2:
@@ -97,10 +162,10 @@ public class Main {
                     System.out.print("Digite o CPF do aluno: ");
                     cpf = sc.nextLine();
 
-                    aluno = alunoService.buscarAluno(cpf);
+                    Aluno alunoConsulta = alunoService.buscarAluno(cpf);
 
-                    if (aluno != null) {
-                        aluno.exibirDados();
+                    if (alunoConsulta != null) {
+                        alunoConsulta.exibirDados();
                     } else {
                         System.out.println("Aluno nao encontrado.");
                     }
@@ -128,35 +193,19 @@ public class Main {
                     break;
 
                 case 7:
-                    System.out.print("CPF do aluno: ");
-                    cpf = sc.nextLine();
-
                     System.out.print("CPF do instrutor: ");
                     String cpfInstrutor = sc.nextLine();
-
-                    Instrutor instrutor = instrutorService.buscarInstrutor(cpfInstrutor);
-
-                    if (instrutor == null) {
-                        System.out.println("Instrutor nao encontrado.");
-                    } else {
-                        alunoService.associarInstrutor(cpf, instrutor);
-                    }
-                    break;
-
-                case 8:
-                    System.out.print("CPF do instrutor: ");
-                    cpfInstrutor = sc.nextLine();
 
                     alunoService.listarAlunosPorInstrutor(cpfInstrutor);
                     break;
 
-                case 9:
+                case 8:
                     System.out.print("CPF do aluno: ");
                     cpf = sc.nextLine();
 
-                    aluno = alunoService.buscarAluno(cpf);
+                    Aluno alunoTreino = alunoService.buscarAluno(cpf);
 
-                    if (aluno == null) {
+                    if (alunoTreino == null) {
                         System.out.println("Aluno nao encontrado.");
                         break;
                     }
@@ -165,16 +214,17 @@ public class Main {
                     String nomeTreino = sc.nextLine();
 
                     System.out.print("Objetivo do treino: ");
-                    String objetivo = sc.nextLine();
+                    String objetivoTreino = sc.nextLine();
 
                     Treino treino = new Treino(
-                            idTreino++, 0, nomeTreino, objetivo);
+                            idTreino++, 0, nomeTreino, objetivoTreino);
 
                     System.out.print("Quantidade de exercicios: ");
                     int quantidade = sc.nextInt();
                     sc.nextLine();
 
                     for (int i = 0; i < quantidade; i++) {
+
                         System.out.println("Exercicio " + (i + 1));
 
                         System.out.print("Nome: ");
@@ -191,8 +241,11 @@ public class Main {
                         sc.nextLine();
 
                         Exercicio exercicio = new Exercicio(
-                                idExercicio++, nomeExercicio,
-                                series, repeticoes, carga);
+                                idExercicio++,
+                                nomeExercicio,
+                                series,
+                                repeticoes,
+                                carga);
 
                         treino.adicionarExercicio(exercicio);
                     }
@@ -200,20 +253,20 @@ public class Main {
                     alunoService.gerarTreino(cpf, treino);
                     break;
 
-                case 10:
+                case 9:
                     System.out.print("CPF do aluno: ");
                     cpf = sc.nextLine();
 
-                    aluno = alunoService.buscarAluno(cpf);
+                    Aluno alunoDados = alunoService.buscarAluno(cpf);
 
-                    if (aluno != null) {
-                        aluno.exibirDados();
+                    if (alunoDados != null) {
+                        alunoDados.exibirDados();
                     } else {
                         System.out.println("Aluno nao encontrado.");
                     }
                     break;
 
-                case 11:
+                case 10:
                     System.out.print("Nome do plano: ");
                     String nomePlano = sc.nextLine();
 
@@ -230,12 +283,13 @@ public class Main {
 
                         planos.add(plano);
                         System.out.println("Plano cadastrado com sucesso!");
+
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
 
-                case 12:
+                case 11:
                     if (planos.isEmpty()) {
                         System.out.println("Nenhum plano cadastrado.");
                     } else {
@@ -245,13 +299,13 @@ public class Main {
                     }
                     break;
 
-                case 13:
+                case 12:
                     System.out.print("CPF do aluno: ");
                     cpf = sc.nextLine();
 
-                    aluno = alunoService.buscarAluno(cpf);
+                    Aluno alunoMatricula = alunoService.buscarAluno(cpf);
 
-                    if (aluno == null || !aluno.isAtivo()) {
+                    if (alunoMatricula == null || !alunoMatricula.isAtivo()) {
                         System.out.println("Aluno nao encontrado ou inativo.");
                         break;
                     }
@@ -285,16 +339,17 @@ public class Main {
 
                     try {
                         Matricula matricula = new Matricula(
-                                idMatricula++, aluno, planoEscolhido);
+                                idMatricula++, alunoMatricula, planoEscolhido);
 
                         matriculas.add(matricula);
                         System.out.println("Matricula realizada com sucesso!");
+
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
 
-                case 14:
+                case 13:
                     if (matriculas.isEmpty()) {
                         System.out.println("Nenhuma matricula cadastrada.");
                     } else {
@@ -304,7 +359,7 @@ public class Main {
                     }
                     break;
 
-                case 15:
+                case 14:
                     System.out.print("ID da matricula: ");
                     int idCancelar = sc.nextInt();
                     sc.nextLine();
@@ -325,7 +380,7 @@ public class Main {
                     }
                     break;
 
-                case 16:
+                case 15:
                     int ativas = 0;
                     int canceladas = 0;
                     int vencidas = 0;
@@ -347,7 +402,7 @@ public class Main {
                     System.out.println("Matriculas vencidas: " + vencidas);
                     break;
 
-                case 17:
+                case 16:
                     System.out.print("ID da matricula: ");
                     int idMatriculaPagamento = sc.nextInt();
                     sc.nextLine();
@@ -380,14 +435,16 @@ public class Main {
                                 LocalDate.now());
 
                         pagamentos.add(pagamento);
+
                         System.out.println("Pagamento registrado com sucesso!");
                         pagamento.exibirDados();
+
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
 
-                case 18:
+                case 17:
                     if (pagamentos.isEmpty()) {
                         System.out.println("Nenhum pagamento registrado.");
                     } else {
@@ -397,7 +454,7 @@ public class Main {
                     }
                     break;
 
-                case 19:
+                case 18:
                     System.out.print("ID do pagamento: ");
                     int idConfirmar = sc.nextInt();
                     sc.nextLine();
@@ -419,7 +476,7 @@ public class Main {
                     break;
 
                 case 0:
-                    System.out.println("Encerrando o GymManager...");
+                    System.out.println("Encerrando o PulseFit...");
                     break;
 
                 default:

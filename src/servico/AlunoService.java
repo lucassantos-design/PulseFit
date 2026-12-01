@@ -1,3 +1,4 @@
+
 package servico;
 
 import modelo.Aluno;
@@ -8,29 +9,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AlunoService {
+
     private List<Aluno> alunos = new ArrayList<>();
 
-    public void cadastrarAluno(Aluno aluno) {
+    public boolean cadastrarAluno(Aluno aluno) {
+
         if (aluno == null) {
             System.out.println("Aluno invalido.");
-            return;
+            return false;
         }
 
         if (aluno.getIdade() <= 0) {
             System.out.println("A idade deve ser maior que zero.");
-            return;
+            return false;
         }
 
         if (buscarAluno(aluno.getCpf()) != null) {
             System.out.println("Ja existe um aluno cadastrado com esse CPF.");
-            return;
+            return false;
         }
 
         alunos.add(aluno);
         System.out.println("Aluno cadastrado com sucesso!");
+        return true;
     }
 
     public void listarAlunos() {
+
         if (alunos.isEmpty()) {
             System.out.println("Nenhum aluno cadastrado.");
             return;
@@ -43,6 +48,7 @@ public class AlunoService {
     }
 
     public Aluno buscarAluno(String cpf) {
+
         for (Aluno aluno : alunos) {
             if (aluno.getCpf().equals(cpf)) {
                 return aluno;
@@ -53,6 +59,7 @@ public class AlunoService {
     }
 
     public void desativarAluno(String cpf) {
+
         Aluno aluno = buscarAluno(cpf);
 
         if (aluno == null) {
@@ -65,6 +72,7 @@ public class AlunoService {
     }
 
     public void atualizarAluno(String cpf, String novoTelefone) {
+
         Aluno aluno = buscarAluno(cpf);
 
         if (aluno == null) {
@@ -77,6 +85,7 @@ public class AlunoService {
     }
 
     public void associarInstrutor(String cpfAluno, Instrutor instrutor) {
+
         Aluno aluno = buscarAluno(cpfAluno);
 
         if (aluno == null || instrutor == null) {
@@ -89,11 +98,13 @@ public class AlunoService {
     }
 
     public void listarAlunosPorInstrutor(String cpfInstrutor) {
+
         boolean encontrou = false;
 
         for (Aluno aluno : alunos) {
             if (aluno.getInstrutor() != null &&
                     aluno.getInstrutor().getCpf().equals(cpfInstrutor)) {
+
                 aluno.exibirDados();
                 encontrou = true;
             }
@@ -105,6 +116,7 @@ public class AlunoService {
     }
 
     public void gerarTreino(String cpf, Treino treino) {
+
         Aluno aluno = buscarAluno(cpf);
 
         if (aluno == null || treino == null) {

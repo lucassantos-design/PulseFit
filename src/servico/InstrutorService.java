@@ -1,3 +1,4 @@
+
 package servico;
 
 import modelo.Instrutor;
@@ -38,6 +39,16 @@ public class InstrutorService {
     public Instrutor buscarInstrutor(String cpf) {
         for (Instrutor instrutor : instrutores) {
             if (instrutor.getCpf().equals(cpf)) {
+                return instrutor;
+            }
+        }
+
+        return null;
+    }
+
+    public Instrutor buscarPorEspecialidade(String especialidade) {
+        for (Instrutor instrutor : instrutores) {
+            if (instrutor.getEspecialidade().equalsIgnoreCase(especialidade)) {
                 return instrutor;
             }
         }
