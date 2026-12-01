@@ -55,20 +55,21 @@ public class Main {
             System.out.println("1 - Cadastrar aluno");
             System.out.println("2 - Listar alunos");
             System.out.println("3 - Consultar aluno");
-            System.out.println("4 - Atualizar cadastro");
-            System.out.println("5 - Listar instrutores");
-            System.out.println("6 - Listar alunos por instrutor");
-            System.out.println("7 - Gerar treino");
-            System.out.println("8 - Exibir dados do aluno");
-            System.out.println("9 - Cadastrar plano");
-            System.out.println("10 - Listar planos");
-            System.out.println("11 - Realizar matricula");
-            System.out.println("12 - Listar matriculas");
-            System.out.println("13 - Cancelar matricula");
-            System.out.println("14 - Relatorio por situacao");
-            System.out.println("15 - Registrar pagamento");
-            System.out.println("16 - Listar pagamentos");
-            System.out.println("17 - Confirmar pagamento");
+            System.out.println("4 - Atualizar telefone");
+            System.out.println("5 - Desativar aluno");
+            System.out.println("6 - Listar instrutores");
+            System.out.println("7 - Listar alunos por instrutor");
+            System.out.println("8 - Gerar treino");
+            System.out.println("9 - Exibir dados do aluno");
+            System.out.println("10 - Cadastrar plano");
+            System.out.println("11 - Listar planos");
+            System.out.println("12 - Realizar matricula");
+            System.out.println("13 - Listar matriculas");
+            System.out.println("14 - Cancelar matricula");
+            System.out.println("15 - Relatorio por situacao");
+            System.out.println("16 - Registrar pagamento");
+            System.out.println("17 - Listar pagamentos");
+            System.out.println("18 - Confirmar pagamento");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opcao: ");
 
@@ -91,7 +92,7 @@ public class Main {
                     System.out.print("Telefone: ");
                     String telefone = sc.nextLine();
 
-                    System.out.println("\nQual o Objetivo do Aluno? :");
+                    System.out.println("\nQual o objetivo do aluno?");
                     System.out.println("1 - Hipertrofia");
                     System.out.println("2 - Emagrecimento");
                     System.out.println("3 - Condicionamento fisico");
@@ -135,11 +136,9 @@ public class Main {
                         Aluno aluno = new Aluno(nome, cpf, idade, telefone);
                         aluno.setObjetivo(objetivoAluno);
 
-                        alunoService.cadastrarAluno(aluno);
+                        boolean cadastrado = alunoService.cadastrarAluno(aluno);
 
-                        Aluno alunoCadastrado = alunoService.buscarAluno(cpf);
-
-                        if (alunoCadastrado != null) {
+                        if (cadastrado) {
 
                             Instrutor instrutorEncontrado =
                                     instrutorService.buscarPorEspecialidade(especialidade);
